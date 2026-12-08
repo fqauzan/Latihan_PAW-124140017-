@@ -1,0 +1,13 @@
+# Python / FastAPI
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node.js / Next.js
+node_modules/
+.next/
+
+# Environment
+.env
+.env.local
+
