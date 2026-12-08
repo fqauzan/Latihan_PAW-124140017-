@@ -67,5 +67,3 @@ def hapus(kode: str):
             DATA.pop(i)
             return
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
-    
-# TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
