@@ -37,7 +37,20 @@ def detail(kode: str):
 @app.get("/halo/{nama}")
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}!"}
+
+class MatkulIn(BaseModel):
+    kode: str = Field(..., min_length=3)
+    nama: str = Field(..., min_length=3)
+    sks: int = Field(..., ge=1, le=6)
+
+@app.post("/matkul", status_code=201)
+def tambah(item: MatkulIn):
+    for m in DATA:
+        if m["kode"] == item.kode:
+            raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+    baru = item.model_dump()
+    DATA.append(baru)
+    return baru
     
-# TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
