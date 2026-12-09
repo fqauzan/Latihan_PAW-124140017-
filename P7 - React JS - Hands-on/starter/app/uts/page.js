@@ -1,4 +1,5 @@
 "use client";
+import SaranKategori from "./SaranKategori";
 import { useEffect, useState } from "react";
 
 const API = "http://localhost:8000";
@@ -140,12 +141,23 @@ export default function HalamanUTS() {
             <label>Deskripsi: </label>
             <input value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)} placeholder="Opsional" />
           </div>
-          <button type="submit">{editId ? "Simpan Perubahan" : "Tambah"}</button>
-          {editId && (
-            <button type="button" onClick={resetForm} style={{ marginLeft: 8 }}>
-              Batal
-            </button>
-          )}
+
+          <SaranKategori
+            deskripsi={deskripsi}
+            onTerima={(namaKat) => {
+              const k = kategori.find((x) => x.nama === namaKat);
+              if (k) setKategoriId(String(k.id));
+            }}
+          />
+
+          <div style={{ marginTop: 12 }}>
+            <button type="submit">{editId ? "Simpan Perubahan" : "Tambah"}</button>
+            {editId && (
+              <button type="button" onClick={resetForm} style={{ marginLeft: 8 }}>
+                Batal
+              </button>
+            )}
+          </div>
         </form>
         {pesan && <p role="status" style={{ color: pesan.startsWith("Gagal") ? "#b00020" : "#0a7d32" }}>{pesan}</p>}
       </section>
