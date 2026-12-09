@@ -4,7 +4,12 @@ from app.database import engine
 from app.models import Matkul
 
 with Session(engine) as db:
-    stmt = select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)
-    hasil = db.scalars(stmt).all()
-    for m in hasil:
-        print(m.kode, "-", m.nama, f"({m.sks} SKS)")
+    baru = Matkul(kode="IF25-21030", nama="Kecerdasan Buatan", sks=3)
+    db.add(baru)
+    db.commit()
+    db.refresh(baru)
+    print("Berhasil menambah:", baru.id, baru.kode, baru.nama)
+
+    semua = db.scalars(select(Matkul).order_by(Matkul.id)).all()
+    for m in semua:
+        print(m.id, m.kode, "-", m.nama)
